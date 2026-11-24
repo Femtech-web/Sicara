@@ -1,0 +1,25 @@
+{
+ "id": "reorg",
+ "method": "simulated",
+ "passed": true,
+ "checks": [
+  {
+   "name": "post-anchor admission retains the original immutable settlement block and twelve confirmations",
+   "passed": true
+  },
+  {
+   "name": "a Zcash root counts only when a linked mined transaction used it",
+   "passed": true
+  },
+  {
+   "name": "a second operator must show the scanned note exists and is unspent",
+   "passed": true
+  },
+  {
+   "name": "common-ceiling release requires canonical KMS-settled receipt, exact registration, code and deadlines",
+   "passed": true
+  }
+ ],
+ "ranAt": 1795503453,
+ "setup": "docker-signers-same-administrator"
+}

@@ -1,0 +1,347 @@
+{
+ "scenario": "max",
+ "loan": "ef32f1d357d101eeeeca55feefe6a832",
+ "events": [
+  {
+   "at": 1793918310,
+   "kind": "funded",
+   "txid": "1f83b0f4fa3bf688788830eb80a6a01d11024b48a286b55dca8193af84edea91"
+  },
+  {
+   "at": 1793918341,
+   "kind": "state",
+   "phase": "fund-wallet",
+   "stage": null,
+   "step": "Prepare the isolated test wallet."
+  },
+  {
+   "at": 1793918369,
+   "kind": "state",
+   "phase": "funding-pending",
+   "stage": null,
+   "step": "Waiting for a testnet payment with ten confirmations."
+  },
+  {
+   "at": 1793918681,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Your ordinary test funding is confirmed."
+  },
+  {
+   "at": 1793918700,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Preparing the shielded collateral deposit."
+  },
+  {
+   "at": 1793918711,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793918726,
+   "kind": "state",
+   "phase": "deposit-pending",
+   "stage": null,
+   "step": "Waiting for ten shielded deposit confirmations."
+  },
+  {
+   "at": 1793919142,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Shielded deposit confirmed. Ready to prepare the loan."
+  },
+  {
+   "at": 1793919161,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793919266,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793919287,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793919308,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793919325,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919356,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793919374,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919415,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793919424,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793919434,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793919445,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793919466,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793919478,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793919551,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral locked. Approve the loan with your wallet."
+  },
+  {
+   "at": 1793919569,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Checking your collateral lock."
+  },
+  {
+   "at": 1793919587,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral checked. Approve the loan in your wallet now."
+  },
+  {
+   "at": 1793919604,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919635,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Loan approved. Borrow with your wallet."
+  },
+  {
+   "at": 1793919659,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919690,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confidential borrowing confirmed from your wallet."
+  },
+  {
+   "at": 1793919699,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confirming mint-interest on Sepolia."
+  },
+  {
+   "at": 1793919730,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay-permission",
+   "step": "Allow the pool to take your repayment."
+  },
+  {
+   "at": 1793919748,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919779,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay",
+   "step": "Token permission confirmed. Repay with your wallet."
+  },
+  {
+   "at": 1793919814,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919834,
+   "kind": "state",
+   "phase": "repaid",
+   "stage": null,
+   "step": "Repayment confirmed from your wallet."
+  },
+  {
+   "at": 1793919843,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "request-settlement",
+   "step": "Request loan closure with your wallet."
+  },
+  {
+   "at": 1793919860,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "request-settlement",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919881,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "settle",
+   "step": "Closure requested. Confirm the zero-debt proof with your wallet."
+  },
+  {
+   "at": 1793919898,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "settle",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793919930,
+   "kind": "state",
+   "phase": "settlement-pending",
+   "stage": null,
+   "step": "Waiting for confirmed zero-debt settlement."
+  },
+  {
+   "at": 1793919940,
+   "kind": "state",
+   "phase": "settlement-pending",
+   "stage": null,
+   "step": "Waiting for confirmed canonical zero-debt settlement."
+  },
+  {
+   "at": 1793920065,
+   "kind": "state",
+   "phase": "settled",
+   "stage": null,
+   "step": "Confirmed zero debt. Ready for shielded return."
+  },
+  {
+   "at": 1793920084,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793920096,
+   "kind": "state",
+   "phase": "settled",
+   "stage": null,
+   "step": "The client and co-signer are independently verifying repayment."
+  },
+  {
+   "at": 1793920170,
+   "kind": "state",
+   "phase": "return-pending",
+   "stage": null,
+   "step": "Waiting for the shielded return to confirm."
+  },
+  {
+   "at": 1793920210,
+   "kind": "state",
+   "phase": "return-pending",
+   "stage": null,
+   "step": "Waiting for ten shielded return confirmations."
+  },
+  {
+   "at": 1793920404,
+   "kind": "state",
+   "phase": "returned",
+   "stage": null,
+   "step": "Shielded return and spent collateral verified."
+  },
+  {
+   "at": 1793920423,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw principal plus interest."
+  },
+  {
+   "at": 1793920441,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793920461,
+   "kind": "state",
+   "phase": "complete",
+   "stage": null,
+   "step": "Shielded return verified and the lender withdrew principal plus interest."
+  }
+ ]
+}

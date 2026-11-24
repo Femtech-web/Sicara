@@ -1,0 +1,2053 @@
+{
+ "scenario": "default",
+ "loan": "3c2477b84988e39bc9fe6064f7a434e1",
+ "events": [
+  {
+   "at": 1793803130,
+   "kind": "state",
+   "phase": "fund-wallet",
+   "stage": null,
+   "step": "Prepare the isolated test wallet."
+  },
+  {
+   "at": 1793804017,
+   "kind": "state",
+   "phase": "funding-pending",
+   "stage": null,
+   "step": "Waiting for a testnet payment with ten confirmations."
+  },
+  {
+   "at": 1793804121,
+   "kind": "funded",
+   "txid": "eb293a644723e18882783da12a49bb07c3bd20d76f8397d96be6d67a94659f57"
+  },
+  {
+   "at": 1793804366,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Your ordinary test funding is confirmed."
+  },
+  {
+   "at": 1793804385,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Preparing the shielded collateral deposit."
+  },
+  {
+   "at": 1793804395,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Preparing the shielded collateral deposit."
+  },
+  {
+   "at": 1793804620,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Your ordinary test funding is confirmed."
+  },
+  {
+   "at": 1793804637,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793804651,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Preparing the shielded collateral deposit."
+  },
+  {
+   "at": 1793804662,
+   "kind": "state",
+   "phase": "deposit-pending",
+   "stage": null,
+   "step": "Waiting for ten shielded deposit confirmations."
+  },
+  {
+   "at": 1793805078,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Shielded deposit confirmed. Ready to prepare the loan."
+  },
+  {
+   "at": 1793805097,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793805107,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793805128,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793805239,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793805283,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793805283,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793805318,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793805354,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793805664,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793805680,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793805785,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793805796,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793805827,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793805845,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793805876,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793805911,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793805942,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793805950,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793806066,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793806077,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Preparing the real collateral lock."
+  },
+  {
+   "at": 1793806077,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793812992,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793813262,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw this unused offer."
+  },
+  {
+   "at": 1793813279,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793813310,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793813325,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793813651,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793813672,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793813694,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793813711,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793813732,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793813766,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793813798,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793813806,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793814312,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793814322,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793814334,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793814429,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793836466,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw this unused offer."
+  },
+  {
+   "at": 1793836484,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793836505,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793836523,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793836979,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793836996,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793838145,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793838177,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793838198,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793838215,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793838236,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793838271,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793838302,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793838310,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793838531,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793838540,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793839720,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793839731,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793839743,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793839838,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793839846,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793839941,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793839950,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840044,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840053,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840158,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840166,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840261,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840269,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840364,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840372,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840467,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840475,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840570,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840578,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793840673,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793840682,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793842644,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793842659,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw this unused offer."
+  },
+  {
+   "at": 1793842677,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793842697,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793842706,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793844036,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793844057,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793844078,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793844095,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793844116,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793844134,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793844175,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793844184,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793845566,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793845577,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793845577,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793845783,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793845988,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793846121,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793846165,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793846275,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793846335,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793846371,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793847286,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793847286,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793854896,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw this unused offer."
+  },
+  {
+   "at": 1793854913,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793854955,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793854969,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793856747,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793856758,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793856758,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793856793,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793856864,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793856894,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793859832,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused market was retired. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793859851,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793861650,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793861692,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793861724,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793863298,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793863329,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793863364,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793863395,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793863414,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793863603,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793863614,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793863614,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793863820,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864025,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864154,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864425,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864619,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864783,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793864964,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793865227,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793865270,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793865380,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793865389,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793865439,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793865474,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793865484,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793865493,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793865643,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793865739,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793865782,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793865893,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793865901,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866007,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866007,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793866050,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866161,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866169,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866264,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866272,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866367,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866376,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866420,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866420,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793866464,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866574,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866582,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866677,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866686,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866780,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866789,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866884,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793866892,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793866997,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867006,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867101,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867109,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867204,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867212,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867307,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867316,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867410,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867419,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867505,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867513,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867606,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867619,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867767,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867767,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793867805,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867926,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793867934,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867956,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793867976,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793871491,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw this unused offer."
+  },
+  {
+   "at": 1793871508,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793871539,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793871554,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793871554,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793871589,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Stopped: The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793871589,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793871625,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Stopped: Stopped: The unused lender offer was withdrawn. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793871625,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793872040,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793872084,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793873673,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793873673,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793873778,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Stopped: Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793873779,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793875263,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793875307,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793875307,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793875434,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793875478,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876049,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793876089,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876099,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876099,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793876135,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876231,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876241,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876431,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876441,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876441,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793876477,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876487,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876647,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793876683,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876693,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876702,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876712,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876731,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876741,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876761,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876783,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876793,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876802,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876812,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876823,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876831,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876842,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876861,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793876871,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793876881,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876892,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793876892,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793876928,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793877028,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793883660,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "The unused market was retired. Your collateral stays unpledged; you can try again."
+  },
+  {
+   "at": 1793883679,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793883847,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793884098,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793884098,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793884142,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793884305,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793884305,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793884348,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1793886033,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793886053,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1793886053,
+   "kind": "resumed"
+  },
+  {
+   "at": 1793886089,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1793886119,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1793886136,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793886167,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1793886202,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793886223,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1793886231,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1793886452,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1793886463,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793886558,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1793886576,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793886618,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1793886631,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1793886705,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral locked. Approve the loan with your wallet."
+  },
+  {
+   "at": 1793886723,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Checking your collateral lock."
+  },
+  {
+   "at": 1793886758,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral checked. Approve the loan in your wallet now."
+  },
+  {
+   "at": 1793886776,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793886807,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Loan approved. Borrow with your wallet."
+  },
+  {
+   "at": 1793886831,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793886862,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confidential borrowing confirmed from your wallet."
+  },
+  {
+   "at": 1793893572,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confirming resolve on Sepolia."
+  },
+  {
+   "at": 1793893618,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "The default step did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793893649,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confirming resolve on Sepolia."
+  },
+  {
+   "at": 1793893694,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "The default step did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793893862,
+   "kind": "state",
+   "phase": "default-sent",
+   "stage": null,
+   "step": "Default sent. Waiting for Zcash to confirm it."
+  },
+  {
+   "at": 1793893873,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "Default confirmed. The minimum collateral is in recovery escrow and your surplus was returned."
+  },
+  {
+   "at": 1793893933,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The default needs ten Zcash confirmations before the lender can claim."
+  },
+  {
+   "at": 1793894106,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894316,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894327,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894377,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894387,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894558,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894568,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894800,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894810,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894860,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894871,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793894963,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793894974,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793895045,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793895055,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender claim did not complete. Your loan is preserved; try again shortly."
+  },
+  {
+   "at": 1793895310,
+   "kind": "state",
+   "phase": "defaulted",
+   "stage": null,
+   "step": "The lender and co-signer are verifying the unpaid debt."
+  },
+  {
+   "at": 1793895414,
+   "kind": "state",
+   "phase": "claim-sent",
+   "stage": null,
+   "step": "Lender claim sent. Waiting for ten Zcash confirmations."
+  },
+  {
+   "at": 1793895424,
+   "kind": "state",
+   "phase": "claim-sent",
+   "stage": null,
+   "step": "Lender claim has 0 of 10 confirmations."
+  },
+  {
+   "at": 1793895487,
+   "kind": "state",
+   "phase": "claim-sent",
+   "stage": null,
+   "step": "Lender claim has 3 of 10 confirmations."
+  },
+  {
+   "at": 1793895549,
+   "kind": "state",
+   "phase": "claim-sent",
+   "stage": null,
+   "step": "Lender claim has 5 of 10 confirmations."
+  },
+  {
+   "at": 1793895612,
+   "kind": "state",
+   "phase": "claim-sent",
+   "stage": null,
+   "step": "Lender claim has 7 of 10 confirmations."
+  },
+  {
+   "at": 1793895695,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "The lender can now withdraw any unborrowed cUSDC."
+  },
+  {
+   "at": 1793895712,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1793895743,
+   "kind": "state",
+   "phase": "claimed",
+   "stage": null,
+   "step": "The lender withdrew any unborrowed cUSDC. This default is complete."
+  }
+ ]
+}

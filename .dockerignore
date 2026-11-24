@@ -1,0 +1,12 @@
+# Allowlist: keys, env files, test sessions and the app itself never enter an image.
+*
+!docker/participant/package.json
+!crates/sicara-native
+crates/sicara-native/target
+!cli/participant.ts
+!cli/join.ts
+!cli/companion.ts
+!cli/sweep.ts
+!cli/attest.ts
+!cli/relay.ts
+!packages

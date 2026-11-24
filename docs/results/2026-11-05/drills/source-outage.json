@@ -1,0 +1,17 @@
+{
+ "id": "source-outage",
+ "method": "live",
+ "passed": true,
+ "checks": [
+  {
+   "name": "the loan waits for verification instead of signing or failing",
+   "passed": true
+  },
+  {
+   "name": "after the source returned, the same loan continued",
+   "passed": true
+  }
+ ],
+ "ranAt": 1793893128,
+ "setup": "docker-signers-same-administrator"
+}

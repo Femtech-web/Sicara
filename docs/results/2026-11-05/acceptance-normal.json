@@ -1,0 +1,54 @@
+{
+ "scenario": "normal",
+ "loan": "91b3e06342e1c1b4355f6d3cf1ba1490",
+ "phase": "complete",
+ "independentOperators": false,
+ "publicDepositsEnabled": false,
+ "zcash": {
+  "depositTxid": "a170b3d2b3d0c2efea933aeb8cf6406a7e2dc8d4931535d8e9726cc20af15425",
+  "returnTxid": "e55af37e181c63af34c4c8921cffe351e50bf489348f690edb2bfcc8b9776073",
+  "claimTxid": null,
+  "refundTxid": null,
+  "defaultTxid": "9820ad611ceb8f56210e8ed95b2c449f7c29d122d9b33853d93df7a56324486a",
+  "maturityHeight": 4586109
+ },
+ "earlyDefaultRefused": {
+  "state": "funded-default-rejected-before-maturity",
+  "rejection": "non-final",
+  "observedTip": 4585877,
+  "maturityHeight": 4586109
+ },
+ "anchorEvidence": {
+  "operators": [
+   "zec.rocks",
+   "tatum"
+  ],
+  "height": 4585858,
+  "root": "1206f4b09f1e698e85629c0bcfc2b3da41ad16a77742ca2f326869ffbab0370d",
+  "evidenceHeight": 4585862,
+  "evidenceBlock": "00000820c5566ee98c1caac3d16c1b114de8e5f6075e2d0b56dbdb86011d46b1"
+ },
+ "sepolia": {
+  "pool": "0x2ed645821FDD18c79503df4Fd4E81428A9308a35",
+  "deploymentTx": "0x00ac471b9c804eb559c915dd2e21b6fbb93c5aba7384965cf950953d0cbbb0b9",
+  "repaymentCutoff": 1793894484,
+  "settlementCutoff": 1793895084,
+  "transactions": {
+   "mintLenderTestTokens": "0x47c172b913b03d0b7bcfd15beac72adbf9b8bfeedfc129cd151b8634c9f57c42",
+   "lenderPermission": "0xc5b6d79f65eff7bb3070ecdb13fa5d4a4e20a8a754731c520e95788cad18b228",
+   "supply": "0x92b86979167570935407ea80348b6e175a8bc325c93361a1ab50d9f1ec6e4b6b",
+   "register": "0xffdf618d0bf293c6f43621c7cf3249d366cf27735d6ded9985e09c9bc5fb095f",
+   "borrow": "0xc091648afb3e7728bb6064838581e300ebbcb4967d542cd30cb891a18af69182",
+   "mintInterestTestTokens": "0x39431bfc29c3c087cb521e179a5d00103f86c5340defc712cb989dd1dda3afdd",
+   "borrowerPermission": "0x6f889843b56686b2af24908d27e1e3f2aebe45f12f59f3437a19b4c3e855495a",
+   "repay": "0xaa51722d2dc3c8ffd0d517a45b3dc8e9e8f774e01921860a62c8a88a1f7df2cc",
+   "requestSettlement": "0xdb6a75d6af583c0365a220f0afb43c9fcc77ea5638dff4df73656b975f57b903",
+   "finalizeSettlement": "0x1e852613e55fd48aabdf8378c86020e266a5e87136c81bc04661dbaedd1bb887",
+   "withdrawPrincipalAndInterest": "0xc574a2c1b2673419f53c9f9ac6da4194ebdcc81fc7a6b3a8eab9cfb8a175ed1a"
+  }
+ },
+ "wallets": {
+  "borrower": "0x02c1C982549f354BFA9B59c40cd881a84103Fd21",
+  "lender": "0x53E52D96e5aa95BE68F4F767AeD1F40818954138"
+ }
+}

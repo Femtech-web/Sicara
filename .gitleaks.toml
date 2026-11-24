@@ -1,0 +1,27 @@
+# Default rules, plus the shapes this project's secrets take. Run: make secrets.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sicara-evm-private-key"
+description = "A 32-byte hex private key assigned to a key-like name"
+regex = '''(?i)(private_?key|secret|seed|spending_?key)["'\s:=]+0x?[0-9a-f]{64}'''
+tags = ["key"]
+
+[allowlist]
+description = "Public chain data, build output, and gitignored local files the commit hook already blocks"
+regexes = [
+  '''^0x[0-9a-fA-F]{40}$''',
+  '''^refund-[0-9a-f-]{36}$''',
+]
+paths = [
+  '''(^|/)\.env(\..+)?$''',
+  '''^(private-notes|marketing)/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)target/''',
+  '''(^|/)\.local/''',
+  '''(^|/)\.next/''',
+  '''contracts/(artifacts|cache|deployments|types)/''',
+  '''pnpm-lock\.yaml''',
+  '''Cargo\.lock''',
+]

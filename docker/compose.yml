@@ -1,0 +1,25 @@
+# Two signers on separate filesystems for a local acceptance run. One person controls both,
+# so this proves the software and tunnels, never independent operators.
+name: sicara-acceptance
+x-signer: &signer
+  build:
+    context: ..
+    dockerfile: docker/participant/Dockerfile
+  image: sicara-participant:local
+  restart: "no"
+  environment:
+    - SICARA_TATUM_API_KEY
+services:
+  cosigner:
+    <<: *signer
+    hostname: cosigner
+    ports: ["127.0.0.1:2221:22"]
+    volumes: ["cosigner-vault:/app/.local/companion"]
+  lender:
+    <<: *signer
+    hostname: lender
+    ports: ["127.0.0.1:2222:22"]
+    volumes: ["lender-vault:/app/.local/companion"]
+volumes:
+  cosigner-vault:
+  lender-vault:

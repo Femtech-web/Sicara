@@ -8,7 +8,6 @@ coverage/
 .DS_Store
 private-notes/
 marketing/
-experiments/
 
 # Self-host Satoshi locally; each checkout downloads its own Fontshare copy.
 src/app/fonts/*.woff2
@@ -27,5 +26,5 @@ contracts/.env*
 
 # Guard against accidentally using an un-dotted local signer file.
 contracts/env
-services/zcash/native/target/
-experiments/private-collateral/native/target/
+# Rust build output
+**/target/

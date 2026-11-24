@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@sicara/*": [
+        "./packages/*"
       ]
     }
   },
@@ -39,8 +42,9 @@
     "node_modules",
     "private-notes",
     "contracts",
-    "experiments",
+    "crates",
     "marketing",
-    ".local"
+    ".local",
+    "legacy/prototypes/isolated"
   ]
 }

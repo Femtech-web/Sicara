@@ -1,0 +1,9 @@
+{
+  "name": "sicara-participant",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "tsx": "4.23.0",
+    "viem": "2.38.0"
+  }
+}

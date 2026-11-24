@@ -1,0 +1,25 @@
+{
+ "id": "restored-journal",
+ "method": "live",
+ "passed": true,
+ "checks": [
+  {
+   "name": "the restored vault is recovery-only",
+   "passed": true
+  },
+  {
+   "name": "a journal copy older than the witnesses is refused",
+   "passed": true
+  },
+  {
+   "name": "the latest journal copy restores at the witnesses' sequence",
+   "passed": true
+  },
+  {
+   "name": "the restored signer passes the same ready check as the live one",
+   "passed": true
+  }
+ ],
+ "ranAt": 1793900974,
+ "setup": "docker-signers-same-administrator"
+}

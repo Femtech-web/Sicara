@@ -5,6 +5,8 @@ import {
   CaretDownIcon, CheckIcon, ClockCountdownIcon, CopyIcon,
   FlaskIcon, GlobeIcon, InfoIcon, LockKeyIcon, ShieldCheckIcon,
   SignOutIcon, SpinnerGapIcon, WalletIcon, XIcon, ListIcon,
+  CheckCircleIcon, WarningCircleIcon, HourglassMediumIcon, ArrowsClockwiseIcon, TerminalWindowIcon,
+  KeyIcon, CaretRightIcon, UsersThreeIcon,
   type Icon, type IconProps,
 } from "@phosphor-icons/react";
 
@@ -34,3 +36,13 @@ export const LoaderCircle = filled(SpinnerGapIcon);
 export const Wallet = filled(WalletIcon);
 export const X = filled(XIcon);
 export const Menu = filled(ListIcon);
+export const CheckCircle = filled(CheckCircleIcon);
+export const WarningCircle = filled(WarningCircleIcon);
+export const Hourglass = filled(HourglassMediumIcon);
+export const Refresh = filled(ArrowsClockwiseIcon);
+export const Terminal = filled(TerminalWindowIcon);
+export const Key = filled(KeyIcon);
+export const ChevronRight = filled(CaretRightIcon);
+export const Users = filled(UsersThreeIcon);
+// A plain tick for small status circles, where the filled glyph reads as a checkbox.
+export function Tick(props: IconProps) { return <CheckIcon weight="bold" aria-hidden="true" focusable="false" {...props} />; }

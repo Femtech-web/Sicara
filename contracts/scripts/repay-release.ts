@@ -5,11 +5,11 @@ import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import type {Hex} from 'viem';
 import {FhevmType} from '@fhevm/hardhat-plugin';
-import {connectWorker} from '../../services/database/worker-connection';
-import {AuthorizationRepository} from '../../services/issuance/authorization-repository';
-import {IssuanceTransactions,type IssuanceStage} from '../../services/issuance/transaction-repository';
-import {trackRelease} from '../../services/settlement/release-worker';
-import {SepoliaSettlementVerifier} from '../../services/settlement/sepolia-settlement';
+import {connectWorker} from '../../legacy/v1/services/database/worker-connection';
+import {AuthorizationRepository} from '../../legacy/v1/services/issuance/authorization-repository';
+import {IssuanceTransactions,type IssuanceStage} from '../../legacy/v1/services/issuance/transaction-repository';
+import {trackRelease} from '../../legacy/v1/services/settlement/release-worker';
+import {SepoliaSettlementVerifier} from '../../legacy/v1/services/settlement/sepolia-settlement';
 
 const root=resolve(__dirname,'../..');
 async function save(path:string,value:unknown){

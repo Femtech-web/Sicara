@@ -2,29 +2,31 @@ import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { pageMetadata } from "@/config/metadata";
 
-export const metadata = pageMetadata('/docs', 'How it works', 'A simple guide to borrowing against shielded ZEC, supplying confidential test tokens and managing your Sicara positions.');
+export const metadata = pageMetadata('/docs', 'How it works', 'How Sicara lends confidential cUSDC against shielded ZEC: three key holders, no bridge, and every step checked on both chains.');
 
 const sections = [
   ["overview", "The idea"],
-  ["borrow", "Borrow with ZEC"],
-  ["lend", "Lend and earn"],
-  ["wallets", "Your wallets"],
+  ["people", "Three people, one key"],
+  ["borrow", "A loan, step by step"],
+  ["outcomes", "How a loan ends"],
   ["privacy", "What stays private"],
-  ["testnet", "Try the testnet"],
+  ["trust", "What you rely on"],
+  ["testnet", "Try it"],
 ] as const;
 
 const borrowSteps = [
-  ["Review your loan", "Choose a confidential token and review the borrowing limit, interest and repayment deadline. The private-collateral pilot uses a common public ceiling rather than a limit that reveals your exact deposit."],
-  ["Lock shielded ZEC", "The intended deposit stage gives your loan its own shielded receiver. Your Zcash wallet sends the collateral; confirmation and lock checks must complete before borrowing is allowed."],
-  ["Receive confidential tokens", "Once collateral is approved, use your Sepolia wallet to borrow. Zama performs the supported loan calculations on encrypted values."],
-  ["Repay, then recover your ZEC", "Repay the principal and interest before the deadline. After repayment is verified, the signing participants authorize the shielded collateral return. The return is complete only when its Zcash transaction confirms."],
+  ["Fund your loan wallet", "Your Sicara client makes a fresh shielded wallet for this loan. You send it test ZEC from any testnet wallet."],
+  ["Deposit your collateral", "Your client moves the collateral into the loan’s shared key. Your computer shows you the transaction and asks you to approve it in your terminal."],
+  ["Set up with your lender", "Your co-signer and lender each check your collateral on their own machines. A loan market opens on Sepolia, your lender funds it, and all three of you sign a time lock on the collateral."],
+  ["Borrow", "Your Sepolia wallet registers the loan and borrows up to the limit. The amount is encrypted on chain: only you and the contract’s rules know it."],
+  ["Repay", "Repay what you borrowed plus 2%. Zama’s decryption network then proves on chain that your debt is zero, without revealing any amount."],
+  ["Get your ZEC back", "You and your co-signer sign your ZEC back to you. Your client checks that it arrived, and your lender withdraws principal plus interest."],
 ];
 
-const lendSteps = [
-  ["Choose what to supply", "Select a supported confidential test token in Lend. Review the displayed interest and deadline before approving the token permission and supply transaction."],
-  ["Fund a loan offer", "Your offer supplies confidential tokens for one eligible loan. Once matched, the funds are committed to that loan rather than being immediately withdrawable."],
-  ["Track principal and interest", "Open Positions → Supplied. Authorize private viewing with your wallet to see the available balance and interest actually received. Interest comes from borrower repayments; it is not guaranteed yield."],
-  ["Withdraw when available", "An unmatched offer can be withdrawn. A matched offer unlocks after the required settlement or recovery decision. Nonpayment follows the disclosed default process and can cause losses or delays."],
+const outcomes = [
+  ["Repaid", "The normal case above. The borrower and co-signer sign the return, so the lender can’t block it."],
+  ["Unpaid", "After the deadline, Sepolia proves the debt is still owed. Once Zcash reaches the time lock’s height, the transaction everyone signed in advance moves the minimum collateral into escrow and returns the rest to the borrower. The lender and co-signer then sign the lender’s claim."],
+  ["Repaid, but the return was missed", "If the normal return can’t complete before the time lock opens, the same advance transaction runs, and the borrower and co-signer sign a refund out of escrow. A late return never hands repaid collateral to the lender."],
 ];
 
 function Steps({ items }: { items: string[][] }) {
@@ -35,6 +37,15 @@ function Steps({ items }: { items: string[][] }) {
     </li>)}
   </ol>;
 }
+
+function Terms({ items }: { items: string[][] }) {
+  return <dl className="mt-6 space-y-5 text-sm leading-7">
+    {items.map(([term, text]) => <div key={term}><dt className="font-semibold text-[#d3daeb]">{term}</dt><dd className="mt-1 text-[#a1abc1]">{text}</dd></div>)}
+  </dl>;
+}
+
+const heading = "text-2xl font-semibold tracking-tight";
+const section = "mt-12 scroll-mt-8 border-t border-white/10 pt-8";
 
 export default function DocsPage() {
   return <AppShell>
@@ -51,47 +62,51 @@ export default function DocsPage() {
           <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-8">
             <p className="text-xs font-semibold text-[#aeb9ff]">The Sicara guide</p>
             <h1 id="overview-heading" className="mt-3 max-w-xl text-4xl font-bold leading-[1.14] tracking-[-0.045em] sm:text-5xl">Keep your ZEC.<br />Borrow privately.</h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#a1abc1]">Sicara is building lending around shielded ZEC collateral. Borrowers access confidential tokens, while lenders supply those tokens and earn interest from repayments.</p>
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#a1abc1]">Sicara lends confidential dollars on Ethereum against shielded ZEC on Zcash. Your ZEC never leaves Zcash and no bridge holds it. It stays shielded, locked in a key you share with two other people, until the loan ends.</p>
             <div className="mt-7 rounded-2xl border border-[#8798ff]/20 bg-[#8798ff]/5 p-5 text-sm leading-7 text-[#b6bed2]">
-              <p className="font-semibold text-[#e0e4ff]">Experimental testnet</p>
-              <p className="mt-1">Public ZEC deposits are currently disabled. The private loan signing, release and default flows are still being connected and tested. This guide describes the intended complete flow; an unavailable action in the app is not ready for funds.</p>
-              <p className="mt-3">Verified so far: the original internal custodial pilot completed a real testnet deposit, confidential borrowing, repayment and shielded return. Separately, cUSDC lender supply and withdrawal were confirmed live, and a proof over a real confirmed Zcash note was verified. These checks were performed through internal tools; the complete private borrowing journey is not yet connected or verified in the browser.</p>
-            </div>
-            <div className="mt-7 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-[#c3cbe0] sm:text-sm">
-              {["Lock ZEC", "Borrow tokens", "Repay & recover"].map((step, index) => <div key={step} className="rounded-xl border border-white/8 bg-white/3 px-2 py-4"><span className="mb-2 block text-[10px] text-[#7f8ba7]">0{index + 1}</span>{step}</div>)}
+              <p className="font-semibold text-[#e0e4ff]">Testnet</p>
+              <p className="mt-1">Sicara runs on Zcash testnet and Ethereum Sepolia with valueless test assets. Funded test loans have completed every path: repaid, unpaid with the lender’s claim, and the backup return. New users can’t deposit yet. That opens once three independent people run the signers, because the security depends on it.</p>
             </div>
           </section>
-          <section id="borrow" aria-labelledby="borrow-heading" className="mt-12 scroll-mt-8 border-t border-white/10 pt-8">
-            <h2 id="borrow-heading" className="text-2xl font-semibold tracking-tight">Borrow with ZEC</h2>
+          <section id="people" aria-labelledby="people-heading" className={section}>
+            <h2 id="people-heading" className={heading}>Three people, one key</h2>
+            <p className="mt-5 text-sm leading-7 text-[#a1abc1]">Each loan gets its own key, split three ways. Any two of the three can sign, so no single person can move the collateral alone. Each part of the key is created on, and never leaves, its owner’s machine.</p>
+            <Terms items={[
+              ["The borrower", "Deposits the ZEC, borrows and repays from their wallet, and approves every Zcash transaction on their own computer."],
+              ["The co-signer", "Runs a signer that checks Zcash and Sepolia itself before signing anything. It signs only the outcome the chains show. If it sided with the borrower or the lender instead, those two could move the collateral together, which is why the three must be different people."],
+              ["The lender", "Funds the loan from their own wallet and runs a signer too. They get principal plus 2% back, or the collateral if the loan isn’t repaid."],
+            ]} />
+          </section>
+          <section id="borrow" aria-labelledby="borrow-heading" className={section}>
+            <h2 id="borrow-heading" className={heading}>A loan, step by step</h2>
             <Steps items={borrowSteps} />
-            <p className="text-sm leading-7 text-[#a1abc1]">Use <strong className="font-semibold text-[#d3daeb]">Positions → Borrowed</strong> to follow your loan. Borrowing, repayment and collateral return are separate stages. Missing a fixed repayment deadline can trigger the agreed collateral recovery policy.</p>
+            <p className="text-sm leading-7 text-[#a1abc1]">The limit is the same for every loan of the same collateral size, so it doesn’t reveal your exact deposit. Interest is a flat 2% of what you borrow.</p>
           </section>
-          <section id="lend" aria-labelledby="lend-heading" className="mt-12 scroll-mt-8 border-t border-white/10 pt-8">
-            <h2 id="lend-heading" className="text-2xl font-semibold tracking-tight">Lend and earn</h2>
-            <Steps items={lendSteps} />
-            <p className="text-sm leading-7 text-[#a1abc1]">Lending requires a configured, verified market. Borrowers’ locked ZEC stays separate from lender token balances. Optional vault reinvestment is a later feature.</p>
+          <section id="outcomes" aria-labelledby="outcomes-heading" className={section}>
+            <h2 id="outcomes-heading" className={heading}>How a loan ends</h2>
+            <Terms items={outcomes} />
           </section>
-          <section id="wallets" aria-labelledby="wallets-heading" className="mt-12 scroll-mt-8 border-t border-white/10 pt-8">
-            <h2 id="wallets-heading" className="text-2xl font-semibold tracking-tight">Two wallet roles. One loan.</h2>
-            <dl className="mt-6 space-y-5 text-sm leading-7">
-              <div><dt className="font-semibold text-[#d3daeb]">Sepolia wallet</dt><dd className="mt-1 text-[#a1abc1]">The Connect button connects a supported Ethereum browser wallet. It approves confidential token transactions and private viewing requests. You need Sepolia ETH for network fees.</dd></div>
-              <div><dt className="font-semibold text-[#d3daeb]">Zcash testnet wallet</dt><dd className="mt-1 text-[#a1abc1]">Open Connect and choose Zcash Testnet to authorize a compatible testnet Noir extension. This only connects an account; it does not request a balance, sign a transaction or lock collateral. A payment QR is a separate send request. The native private collateral client and signing integration are still in development; connecting Noir does not replace them.</dd></div>
-              <div><dt className="font-semibold text-[#d3daeb]">NEAR, later</dt><dd className="mt-1 text-[#a1abc1]">NEAR is a third ecosystem in the plan. Optional NEAR Intents routing would help users move between supported assets. It is not required for the current Zcash–Sepolia pilot and is not live in Sicara yet.</dd></div>
-            </dl>
-            <p className="mt-5 text-sm leading-7 text-[#a1abc1]">Never share a seed phrase or private key with Sicara. Testnet and mainnet Zcash addresses differ; only use the network shown in the app.</p>
+          <section id="privacy" aria-labelledby="privacy-heading" className={section}>
+            <h2 id="privacy-heading" className={heading}>What stays private</h2>
+            <Terms items={[
+              ["Hidden", "Your ZEC amounts and addresses, which stay shielded on Zcash. The amount you borrow, what you owe and what you repay, which stay encrypted on Sepolia. Your viewing keys, which never leave your computer."],
+              ["Public", "That a loan market exists, its fixed limit and deadlines, the wallet addresses that use it, and when each step happens."],
+              ["Not yet shown", "That nobody can link your Zcash deposit to your Ethereum wallet. Timing and the public market can connect them."],
+            ]} />
           </section>
-          <section id="privacy" aria-labelledby="privacy-heading" className="mt-12 scroll-mt-8 border-t border-white/10 pt-8">
-            <h2 id="privacy-heading" className="text-2xl font-semibold tracking-tight">What each technology protects</h2>
-            <dl className="mt-6 space-y-5 text-sm leading-7">
-              <div><dt className="font-semibold text-[#d3daeb]">Zcash shields ZEC payments</dt><dd className="mt-1 text-[#a1abc1]">Shielded transactions hide their payment details from public observers. A recipient with the appropriate viewing key can still see what it receives. Sicara’s private-collateral design keeps that viewing material with the client rather than the ordinary app backend.</dd></div>
-              <div><dt className="font-semibold text-[#d3daeb]">Zama protects supported token and loan values</dt><dd className="mt-1 text-[#a1abc1]">Confidential contracts calculate on encrypted values. Authorized wallet holders can decrypt their own supported balances. Transaction activity, addresses, loan matching and public policy terms can remain visible.</dd></div>
-              <div><dt className="font-semibold text-[#d3daeb]">Privacy still needs verification across the whole flow</dt><dd className="mt-1 text-[#a1abc1]">Client-held keys, verified collateral locks and safe release must work together. Hiding the association between a Zcash deposit and an Ethereum borrower is separate work; full unlinkability is not established by this prototype.</dd></div>
-            </dl>
+          <section id="trust" aria-labelledby="trust-heading" className={section}>
+            <h2 id="trust-heading" className={heading}>What you rely on</h2>
+            <Terms items={[
+              ["Two of three", "That at least two of the three key holders follow the rules. Readiness checks refuse to open deposits until three different people say they run the signers, but a statement can’t prove it."],
+              ["Zcash data", "Each signer reads Zcash from two providers and checks the blocks against proof-of-work headers held by an independent relay. That’s strong evidence, but it isn’t a node verifying every rule."],
+              ["The market operator", "One key deploys each loan market, mints the test tokens and confirms that a loan’s collateral is locked. Replacing that confirmation with a proof is planned."],
+              ["Zama", "Zama’s coprocessors and key holders, who compute on encrypted values and prove the repayment outcome."],
+            ]} />
           </section>
-          <section id="testnet" aria-labelledby="testnet-heading" className="mt-12 scroll-mt-8 border-t border-white/10 pt-8">
-            <h2 id="testnet-heading" className="text-2xl font-semibold tracking-tight">Try it with test assets</h2>
-            <p className="mt-5 text-sm leading-7 text-[#a1abc1]">Open <strong className="font-semibold text-[#d3daeb]">Faucets</strong> beside the Testnet badge in the app for Zcash, Sepolia and NEAR test resources, plus Sicara’s confidential test token faucets.</p>
-            <p className="mt-4 text-sm leading-7 text-[#a1abc1]">cUSDC and Demo ZAMA are self-issued, valueless demo tokens. cUSDC is not Circle-issued USDC and cannot be redeemed for dollars. Faucet availability and rate limits apply. Never send mainnet assets to a test address.</p>
+          <section id="testnet" aria-labelledby="testnet-heading" className={section}>
+            <h2 id="testnet-heading" className={heading}>Try it</h2>
+            <p className="mt-5 text-sm leading-7 text-[#a1abc1]">You need the Sicara client on your computer, two Sepolia wallets (one borrows, one lends) with a little test ETH, and about 0.22 test ZEC. Open <strong className="font-semibold text-[#d3daeb]">Faucets</strong> in the app for test funds. Your co-signer and lender run a signer each, using the operator guide that comes with Sicara.</p>
+            <p className="mt-4 text-sm leading-7 text-[#a1abc1]">cUSDC is a self-issued, valueless test token. It isn’t Circle’s USDC and can’t be redeemed. Never send mainnet assets to a test address, and never share a seed phrase, password or key with anyone, including Sicara.</p>
             <Link href="/" className="mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-[#e7eaff] px-6 text-sm font-bold text-[#181c33] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8798ff]">Open Sicara →</Link>
           </section>
         </article>

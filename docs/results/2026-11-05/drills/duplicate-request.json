@@ -1,0 +1,1 @@
+{"id": "duplicate-request", "method": "live", "passed": true, "checks": [{"name": "a repeated send returns the same transaction", "passed": true}], "ranAt": 1793895810, "txid": "ddc2018ef51effb1a350f37f20112a58f4819612d228199ffb149e78c3baa9e7"}

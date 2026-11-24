@@ -1,0 +1,51 @@
+{
+ "scenario": "default",
+ "loan": "3c2477b84988e39bc9fe6064f7a434e1",
+ "phase": "claimed",
+ "independentOperators": false,
+ "publicDepositsEnabled": false,
+ "zcash": {
+  "depositTxid": "47f000387fa829f3704e5cd14131cc765acd950cfc1f4e47b75f518e66b5caa5",
+  "returnTxid": null,
+  "claimTxid": "cea7c3c75a99b2a8549e6ef1bf0463e7a1b1c48db34b67671a0ee9ebe48dd4b8",
+  "refundTxid": null,
+  "defaultTxid": "1afc35aaa1e8d9bc77af440c1d4d79f0f94328a152cf8d6485fee2fcae47106b",
+  "maturityHeight": 4585927
+ },
+ "earlyDefaultRefused": {
+  "state": "funded-default-rejected-before-maturity",
+  "rejection": "non-final",
+  "observedTip": 4585697,
+  "maturityHeight": 4585927
+ },
+ "anchorEvidence": {
+  "operators": [
+   "zec.rocks",
+   "tatum"
+  ],
+  "height": 4585676,
+  "root": "532edcfc9873f0f89c59ec4ddf919f760d0b36b38dc1b442d589bac3e70b1922",
+  "evidenceHeight": 4585682,
+  "evidenceBlock": "000017fd8ac77730701f71c429c7b16f381827be2a277141d8d1b2c9af6c0628"
+ },
+ "sepolia": {
+  "pool": "0xb12252d52534463EBf56D90C537307Fcf8301f9c",
+  "deploymentTx": "0x1761be511eb878bcbd92f3091f589bdbac19584eca0bcf0a1980bd2f86c719a9",
+  "repaymentCutoff": 1793889636,
+  "settlementCutoff": 1793890236,
+  "transactions": {
+   "mintLenderTestTokens": "0xb6c4e93e3f0120713afa88a1a8416b4fbb305cb840d8b3869dc385e5830ee282",
+   "lenderPermission": "0x395b636f37a1c9b0fedc3952141cb87d59dd4380ad73a56929acdb52f9b7d021",
+   "supply": "0xf9b7ac306ce887a31090f40f8a07494618c3e2a9dbc27b270818e77ba55fe7fe",
+   "register": "0x49e9feb439d047a637336010ca79832c5e993a0b74946d057f37add42c083bb0",
+   "borrow": "0x3088079852b3814108ea9e136893f534e8cea17ff3bff3e1132fdf10afc84cd4",
+   "requestResolution": "0xfb1564e3b8fc620d94020a3565dc18e67fb48b2d80eb6a3a9c8a3c71f59dba85",
+   "finalizeResolution": "0x20229f05fdefb328f98c83f0536d84ce41335ecd70b1a9ba6aeb6a6670ce9611",
+   "withdrawPrincipalAndInterest": "0x78edd916fe00dd98953e687cd6f1ca4cb26ce918b186c7300bec30b640d24396"
+  }
+ },
+ "wallets": {
+  "borrower": "0x02c1C982549f354BFA9B59c40cd881a84103Fd21",
+  "lender": "0x53E52D96e5aa95BE68F4F767AeD1F40818954138"
+ }
+}

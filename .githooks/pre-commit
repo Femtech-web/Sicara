@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses a commit that stages a secret. Enabled by `make setup`.
+set -e
+case "$(git diff --cached --name-only)" in
+  *.env|*.env.*|*/.env|.local/*|*.vault|*wallet-keys*|*secrets.json*)
+    echo "pre-commit: an env file, vault or local wallet file is staged. Unstage it." >&2; exit 1;;
+esac
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --config .gitleaks.toml --redact --no-banner
+else
+  echo "pre-commit: gitleaks is not installed, so staged files were not scanned for secrets." >&2
+fi

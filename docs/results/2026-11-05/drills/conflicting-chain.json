@@ -1,0 +1,25 @@
+{
+ "id": "conflicting-chain",
+ "method": "live",
+ "passed": true,
+ "checks": [
+  {
+   "name": "the true root passes",
+   "passed": true
+  },
+  {
+   "name": "a different block hash is refused",
+   "passed": true
+  },
+  {
+   "name": "a root no mined spend used is refused",
+   "passed": true
+  },
+  {
+   "name": "a note range ending on another hash is refused",
+   "passed": true
+  }
+ ],
+ "ranAt": 1795503994,
+ "note": "Re-run on 24 November 2026 with the proof-of-work relay check added to root verification."
+}
