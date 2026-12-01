@@ -12,7 +12,7 @@ try {
   if (!response.ok) throw new Error(`Fontshare download failed (${response.status}).`);
   const archive = join(temporary, 'satoshi.zip');
   await writeFile(archive, Buffer.from(await response.arrayBuffer()));
-  const destination = new URL('../src/app/fonts/', import.meta.url);
+  const destination = new URL('../../src/app/fonts/', import.meta.url);
   await mkdir(destination, { recursive: true });
   for (const [source, target] of [
     ['Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Variable.woff2', 'Satoshi-Variable.woff2'],

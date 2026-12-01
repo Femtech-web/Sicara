@@ -16,6 +16,7 @@ help:
 setup: ## Install dependencies, build the native binary, enable the commit hook
 	pnpm install --frozen-lockfile
 	pnpm --dir contracts install --frozen-lockfile
+	npm --prefix legacy/prototypes/isolated ci --ignore-scripts --no-audit --no-fund
 	pnpm fonts
 	$(MAKE) native
 	if git rev-parse --git-dir >/dev/null 2>&1; then git config core.hooksPath .githooks; fi
