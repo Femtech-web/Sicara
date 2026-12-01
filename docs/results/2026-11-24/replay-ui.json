@@ -1,0 +1,470 @@
+{
+ "scenario": "ui",
+ "loan": "d2776360aa93c8185daf388bf752b1b7",
+ "events": [
+  {
+   "at": 1795514135,
+   "kind": "funded",
+   "txid": "6cae525a245e32679a67b14efc8bc03cd38c3110e80dd136db3df0609feb3800"
+  },
+  {
+   "at": 1795515135,
+   "kind": "state",
+   "phase": "fund-wallet",
+   "stage": null,
+   "step": "Prepare the isolated test wallet."
+  },
+  {
+   "at": 1795515155,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Your ordinary test funding is confirmed."
+  },
+  {
+   "at": 1795515174,
+   "kind": "state",
+   "phase": "deposit",
+   "stage": null,
+   "step": "Preparing the shielded collateral deposit."
+  },
+  {
+   "at": 1795515184,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1795515200,
+   "kind": "state",
+   "phase": "deposit-pending",
+   "stage": null,
+   "step": "Waiting for ten shielded deposit confirmations."
+  },
+  {
+   "at": 1795515444,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Shielded deposit confirmed. Ready to prepare the loan."
+  },
+  {
+   "at": 1795515453,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795515652,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795515661,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795515860,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795515869,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795516068,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795516077,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795516276,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795516285,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795516316,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Waiting for the other signers to check your collateral."
+  },
+  {
+   "at": 1795516558,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1795516805,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Stopped: Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1795516805,
+   "kind": "resumed"
+  },
+  {
+   "at": 1795516845,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Deploying the isolated cUSDC test market."
+  },
+  {
+   "at": 1795516967,
+   "kind": "state",
+   "phase": "blocked",
+   "stage": null,
+   "step": "Confirming prepare-offer on Sepolia."
+  },
+  {
+   "at": 1795517007,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Switch to your lender wallet to fund this loan."
+  },
+  {
+   "at": 1795517024,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795517065,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Permission confirmed. Supply the loan from your lender wallet."
+  },
+  {
+   "at": 1795517099,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-supply",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795517119,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Lender funded. Continue to lock your collateral."
+  },
+  {
+   "at": 1795517128,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795517328,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795517336,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795517537,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795517545,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795517745,
+   "kind": "state",
+   "phase": "verification-pending",
+   "stage": null,
+   "step": "Zcash verification is temporarily unavailable. Your saved loan is preserved; retry later."
+  },
+  {
+   "at": 1795517753,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Confirming the Zcash root with a second operator."
+  },
+  {
+   "at": 1795517922,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Preparing the real collateral lock."
+  },
+  {
+   "at": 1795517932,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1795517995,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1795518007,
+   "kind": "state",
+   "phase": "ready",
+   "stage": null,
+   "step": "Separate roles are verifying and signing the timed default."
+  },
+  {
+   "at": 1795518081,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral locked. Approve the loan with your wallet."
+  },
+  {
+   "at": 1795518098,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Checking your collateral lock."
+  },
+  {
+   "at": 1795518116,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Collateral checked. Approve the loan in your wallet now."
+  },
+  {
+   "at": 1795518133,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "register",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518153,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Loan approved. Borrow with your wallet."
+  },
+  {
+   "at": 1795518178,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "borrow",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518219,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confidential borrowing confirmed from your wallet."
+  },
+  {
+   "at": 1795518227,
+   "kind": "state",
+   "phase": "borrowed",
+   "stage": null,
+   "step": "Confirming mint-interest on Sepolia."
+  },
+  {
+   "at": 1795518258,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay-permission",
+   "step": "Allow the pool to take your repayment."
+  },
+  {
+   "at": 1795518275,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay-permission",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518295,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay",
+   "step": "Token permission confirmed. Repay with your wallet."
+  },
+  {
+   "at": 1795518312,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "repay",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518363,
+   "kind": "state",
+   "phase": "repaid",
+   "stage": null,
+   "step": "Repayment confirmed from your wallet."
+  },
+  {
+   "at": 1795518372,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "request-settlement",
+   "step": "Request loan closure with your wallet."
+  },
+  {
+   "at": 1795518389,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "request-settlement",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518440,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "settle",
+   "step": "Closure requested. Confirm the zero-debt proof with your wallet."
+  },
+  {
+   "at": 1795518457,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "settle",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795518508,
+   "kind": "state",
+   "phase": "settlement-pending",
+   "stage": null,
+   "step": "Waiting for confirmed zero-debt settlement."
+  },
+  {
+   "at": 1795518549,
+   "kind": "state",
+   "phase": "settlement-pending",
+   "stage": null,
+   "step": "Waiting for confirmed canonical zero-debt settlement."
+  },
+  {
+   "at": 1795518640,
+   "kind": "state",
+   "phase": "settled",
+   "stage": null,
+   "step": "Confirmed zero debt. Ready for shielded return."
+  },
+  {
+   "at": 1795518649,
+   "kind": "state",
+   "phase": "awaiting-approval",
+   "stage": null,
+   "step": "Review this transaction in your companion terminal, then resume."
+  },
+  {
+   "at": 1795518661,
+   "kind": "state",
+   "phase": "settled",
+   "stage": null,
+   "step": "The client and co-signer are independently verifying repayment."
+  },
+  {
+   "at": 1795518733,
+   "kind": "state",
+   "phase": "return-pending",
+   "stage": null,
+   "step": "Waiting for the shielded return to confirm."
+  },
+  {
+   "at": 1795518764,
+   "kind": "state",
+   "phase": "return-pending",
+   "stage": null,
+   "step": "Waiting for ten shielded return confirmations."
+  },
+  {
+   "at": 1795518845,
+   "kind": "state",
+   "phase": "return-pending",
+   "stage": null,
+   "step": "Return not yet confirmed. Refresh before retrying."
+  },
+  {
+   "at": 1795518988,
+   "kind": "state",
+   "phase": "returned",
+   "stage": null,
+   "step": "Shielded return and spent collateral verified."
+  },
+  {
+   "at": 1795519007,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Switch to your lender wallet to withdraw principal plus interest."
+  },
+  {
+   "at": 1795519024,
+   "kind": "state",
+   "phase": "wallet-action",
+   "stage": "lender-withdraw",
+   "step": "Confirming your transaction on Sepolia."
+  },
+  {
+   "at": 1795519054,
+   "kind": "state",
+   "phase": "complete",
+   "stage": null,
+   "step": "Shielded return verified and the lender withdrew principal plus interest."
+  }
+ ]
+}

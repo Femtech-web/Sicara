@@ -24,6 +24,9 @@ struct Input {
     /// spend, so separate transfers in a row would try to spend one note twice.
     #[serde(default)]
     also: Vec<Payment>,
+    /// Send everything the largest notes hold, for moving funds to a newer wallet.
+    #[serde(default)]
+    move_all: bool,
     #[serde(default)]
     spending_key: Option<String>,
     #[serde(default)]
@@ -69,6 +72,16 @@ fn raw_tx(packet: &Value) -> Result<(Vec<u8>, zcash_primitives::transaction::Tra
 fn fee(inputs: usize, outputs: usize) -> u64 {
     5_000 * inputs.max(outputs).max(2) as u64
 }
+/// A move spends up to three of the largest notes whole: it sends what they hold, less the fee.
+fn whole(values: &[u64]) -> Result<(Vec<usize>, u64, u64)> {
+    let mut order: Vec<usize> = (0..values.len()).collect();
+    order.sort_by_key(|i| std::cmp::Reverse(values[*i]));
+    order.truncate(3);
+    let paid = fee(order.len(), 1);
+    let held: u64 = order.iter().map(|i| values[*i]).sum();
+    ensure!(held > paid, "insufficient spendable balance");
+    Ok((order, paid, held - paid))
+}
 fn select(values: &[u64], amount: u64, payments: usize) -> Result<(Vec<usize>, u64, u64)> {
     let mut order: Vec<usize> = (0..values.len()).collect();
     order.sort_by_key(|i| std::cmp::Reverse(values[*i]));
@@ -112,7 +125,15 @@ async fn send(i: &Input, dir: &Path) -> Result<Value> {
     let to =
         i.to.as_deref()
             .ok_or_else(|| anyhow!("destination required"))?;
-    let amount = i.amount_zats.ok_or_else(|| anyhow!("amount required"))?;
+    ensure!(
+        !i.move_all || (i.amount_zats.is_none() && i.also.is_empty()),
+        "a move sends everything to one address"
+    );
+    let mut amount = if i.move_all {
+        0
+    } else {
+        i.amount_zats.ok_or_else(|| anyhow!("amount required"))?
+    };
     let mut rpc = connect().await?;
     if !path.exists() {
         let receiver = |to: &str| {
@@ -141,7 +162,14 @@ async fn send(i: &Input, dir: &Path) -> Result<Value> {
                     .parse::<u64>()?)
             })
             .collect::<Result<Vec<_>>>()?;
-        let (chosen, paid_fee, change) = select(&values, total, outputs.len())?;
+        let (chosen, paid_fee, change) = if i.move_all {
+            let (chosen, paid_fee, held) = whole(&values)?;
+            amount = held;
+            outputs[0].1 = held;
+            (chosen, paid_fee, 0)
+        } else {
+            select(&values, total, outputs.len())?
+        };
         let root = Option::<orchard::Anchor>::from(orchard::Anchor::from_bytes(found.root))
             .ok_or_else(|| anyhow!("invalid root"))?;
         let inputs = chosen
@@ -168,6 +196,12 @@ async fn send(i: &Input, dir: &Path) -> Result<Value> {
         )?;
     }
     let packet: Value = serde_json::from_slice(&fs::read(&path)?)?;
+    if i.move_all {
+        amount = packet["amountZats"]
+            .as_str()
+            .ok_or_else(|| anyhow!("bad saved transfer"))?
+            .parse()?;
+    }
     ensure!(
         packet["to"] == to && packet["amountZats"].as_str() == Some(amount.to_string().as_str()),
         "a different transfer is already saved here"
@@ -191,7 +225,7 @@ async fn send(i: &Input, dir: &Path) -> Result<Value> {
         ensure!(sent.error_code == 0, "transfer rejected; preserve intent");
     }
     Ok(
-        json!({"state":"wallet-sweep-sent","txid":tx.txid().to_string(),"feeZats":packet["feeZats"],"alreadyKnown":status.is_some(),"broadcastEnabled":true,"publicDepositsEnabled":false}),
+        json!({"state":"wallet-sweep-sent","txid":tx.txid().to_string(),"amountZats":packet["amountZats"],"feeZats":packet["feeZats"],"alreadyKnown":status.is_some(),"broadcastEnabled":true,"publicDepositsEnabled":false}),
     )
 }
 async fn confirm(dir: &Path) -> Result<Value> {
@@ -242,7 +276,7 @@ pub(super) fn command() -> Result<()> {
 }
 #[cfg(test)]
 mod tests {
-    use super::{fee, select};
+    use super::{fee, select, whole};
     #[test]
     fn selection_pays_the_exact_fee_and_refuses_to_overspend() {
         assert_eq!(
@@ -264,5 +298,11 @@ mod tests {
             "no change note below the fee"
         );
         assert_eq!(fee(3, 2), 15_000);
+        assert_eq!(
+            whole(&[5_000, 100_000, 50_000, 20_000]).unwrap(),
+            (vec![1, 2, 3], 15_000, 155_000)
+        );
+        assert_eq!(whole(&[30_000]).unwrap(), (vec![0], 10_000, 20_000));
+        assert!(whole(&[8_000]).is_err(), "a move never pays more fee than it holds");
     }
 }

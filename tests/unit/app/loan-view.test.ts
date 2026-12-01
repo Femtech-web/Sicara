@@ -17,7 +17,7 @@ test('every state has exactly one current step, plain words and no stray action'
   assert.ok(v.current.body.length>10,`${phase} explains itself`);
   assert.equal(v.steps.filter(s=>s.state==='current').length,v.done?0:1,`${phase} has one current step`);
   assert.ok(v.steps.every(s=>!/[a-z]-[a-z]/.test(s.title)),'no internal names in titles');
-  if(v.poll)assert.ok(['refresh','confirm-return'].includes(v.poll),`${phase} only polls read-only actions`);
+  if(v.poll)assert.ok(['refresh','confirm-return','retry-verification'].includes(v.poll),`${phase} only polls actions safe to repeat`);
  }
 });
 
@@ -60,4 +60,7 @@ test('approvals, wallet steps and retirements say who has to act',()=>{
  assert.equal(loanView(withAction('lender-withdraw',{claimTxid:tx('c')}),0).current.id,'claim');
  assert.equal(loanView(journey('ready',{wallet:{address:addr('b'),lender:null,action:null,loan:null}}),0).wallet,'bind','both wallets connect before the loan starts');
  assert.equal(loanView(journey('verification-pending',{verification:{resume:'return'}}),0).current.id,'return');
+ // Waiting for Zcash data retries by itself, and the button stays for anyone who doesn't want to wait.
+ const waiting=loanView(journey('verification-pending',{verification:{resume:'borrow'}}),0);
+ assert.equal(waiting.poll,'retry-verification');assert.equal(waiting.primary?.action,'retry-verification');
 });

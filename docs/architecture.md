@@ -67,8 +67,8 @@ The TypeScript lives in `packages/`, in layers. Each layer may import only the l
 | Package | What it does | May import |
 | --- | --- | --- |
 | `shared` | Runs the native binary, loopback HTTP helpers, terminal prompts | none |
-| `model` | Types and parsers shared by the web app and the services | none |
-| `verification` | Checks chain state: Zcash roots, notes and blocks; Sepolia settlement and default proofs; transaction effects | `shared` |
+| `model` | Types and parsers shared by the web app and the services, Seam's relay interface, and the public evidence checks | none |
+| `verification` | Checks chain state: Zcash roots, notes and blocks; Sepolia settlement and default proofs; transaction effects | `shared`, `model` |
 | `custody` | Vaults, per-loan enrollment, sealed records, write-ahead journals and their witnesses, local consent | `shared`, `model` |
 | `signing` | Admission before every signing round, the signing rounds themselves, lender claim and borrower refund | `shared`, `verification`, `custody` |
 | `participant` | A signer's long-running service, joining a loan, the actions a participant can take | `shared`, `verification`, `custody`, `signing` |
@@ -121,13 +121,21 @@ A signer runs these checks itself, in its own process, before it creates a nonce
 
 See the [threat model](../THREAT-MODEL.md) for who can learn what, and [docs/results](results/) for the funded runs.
 
+## Checking the results yourself
+
+Each funded run leaves public records in [docs/results](results/): its transaction ids, a log of what the borrower's client showed and when, and an inclusion proof for each Zcash transaction. The proof is the transaction's Merkle path in its block, recorded once by `pnpm verify prove`.
+
+`packages/model/public-evidence.ts` turns a record into claims, and each claim is checked against public chains with no keys. The checks read Sepolia receipts and events from public nodes. For a Zcash transaction, they hash the Merkle path up to the block's root and compare it with the header Seam's relay holds on its proof-of-work chain, so no Zcash data provider is trusted. A source that doesn't answer leaves a claim unchecked, never passed.
+
+The same checks run in two places: on the `/verify` page in a browser, and as `make verify` in a terminal. `/replay` plays each run back through the app's own `loanView`, so every screen is the one the borrower saw.
+
 ## Repository map
 
 ```text
 packages/        The protocol, in layers (above)
 crates/          sicara-native: threshold signing, PCZTs, the time lock, Zcash scanning
 contracts/       FHEVM lending pool and confidential test token (Hardhat)
-cli/             Commands: companion, relay, join, participant, run, sweep, attest, readiness
+cli/             Commands: companion, relay, join, participant, run, sweep, attest, readiness, verify
 src/             The web app (Next.js)
 tests/           unit/ by package, integration/ across processes
 docker/          The signer image, a two-signer local test, the operator kit

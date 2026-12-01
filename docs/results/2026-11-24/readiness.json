@@ -1,0 +1,36 @@
+{
+ "checkedAt": 1795519651,
+ "ready": false,
+ "gates": [
+  {
+   "id": "independent-operators",
+   "passed": false,
+   "detail": "No separate operators recorded."
+  },
+  {
+   "id": "normal-loan",
+   "passed": true,
+   "detail": "Verified on chain from acc-normal-client."
+  },
+  {
+   "id": "unpaid-default",
+   "passed": true,
+   "detail": "Verified on chain from acc-default-client."
+  },
+  {
+   "id": "backup-return",
+   "passed": true,
+   "detail": "Verified on chain from acc-backup-client."
+  },
+  {
+   "id": "failure-drills",
+   "passed": true,
+   "detail": "All drills passed. Their records come from this machine, so they are a statement rather than a chain fact. Simulated, not live: reorg."
+  },
+  {
+   "id": "live-sources",
+   "passed": true,
+   "detail": "zec.rocks, Tatum and the proof-of-work relay agree on a recent block."
+  }
+ ]
+}

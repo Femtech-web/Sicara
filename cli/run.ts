@@ -1,7 +1,6 @@
 /** A real participant's loan, from their own client vault after private:join. The signing
  * services are their peers' own processes, reached through the tunnels join listed. */
 import {execFile} from 'node:child_process';
-import {readdir} from 'node:fs/promises';
 import {promisify} from 'node:util';
 import {join,resolve} from 'node:path';
 import {openVault,privateDirectory,privateRead,privateSave} from '../packages/custody/companion-vault';
@@ -9,7 +8,7 @@ import {enrolledBackend} from '../packages/loan/enrolled-backend';
 import {reconcileInterrupted} from '../packages/custody/loan-journal';
 import {reviewEnrolledDeposit,approveEnrolledDeposit,reviewEnrolledSigning,approveEnrolledSigning} from '../packages/signing/enrolled-approval';
 import {standardMinimumZats} from '../packages/loan/enrolled-test-setup';
-import {defaultPorts} from '../packages/participant/enrollment-join';
+import {defaultPorts,joinedLoan} from '../packages/participant/enrollment-join';
 import {roles} from '../packages/custody/enrollment';
 import {freshJourney} from '../packages/loan/fresh-journey';
 import {freshServer} from '../packages/loan/fresh-http';
@@ -21,8 +20,8 @@ const root=resolve(import.meta.dirname,'..'),binary=join(root,'.local/native-tar
 async function main(){
  const args=process.argv.slice(2),acceptance=args.includes('--acceptance-test'),shortMaturity=args.includes('--short-maturity'),[action,profile,purpose,...extra]=args.filter(a=>a!=='--acceptance-test'&&a!=='--short-maturity');
  if(extra.length||!['start','approve'].includes(action)||!/^[a-z0-9-]{1,48}$/.test(profile??'')||action==='approve'&&!['deposit','default','return','refund'].includes(purpose??'')||action==='start'&&purpose||acceptance&&action!=='start'||shortMaturity&&!acceptance)throw new Error('Use private:run start PROFILE [--acceptance-test [--short-maturity]], or private:run approve PROFILE deposit|default|return|refund');
- const vault=join(root,'.local/companion',profile),loans=await readdir(join(vault,'loans'));if(loans.length!==1||!/^[a-f0-9]{32}$/.test(loans[0]))throw new Error('Exactly one joined loan is required');
- const loan=loans[0],home=join(vault,'loans',loan,'custody'),password=await hiddenPassword('Unlock your client vault locally: ');
+ const vault=join(root,'.local/companion',profile),loan=await joinedLoan(vault);
+ const home=join(vault,'loans',loan,'custody'),password=await hiddenPassword('Unlock your client vault locally: ');
  let identity:Awaited<ReturnType<typeof openVault>>;try{identity=await openVault(vault,password);}finally{password.fill(0);}
  try{
   for(const part of ['custody','escrow'])await reconcileInterrupted(join(vault,'loans',loan,part),identity).catch(()=>{});

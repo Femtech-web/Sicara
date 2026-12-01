@@ -37,6 +37,8 @@ sh docker/acceptance/detach.sh .local/acceptance/logs/drive-normal.log drive nor
 
 `fund.ts` keeps a ledger with a hard spending limit, so a run cannot use more test ZEC than was approved. Raising the limit is a decision to make on purpose.
 
+Each send from the test-funds wallet rescans it from its birthday, and the scanner refuses more than 100,000 blocks. Before a wallet gets that old, `fund.ts move SESSION` moves its funds to a newer wallet. A move is recorded in `funding-moves.json`, apart from the spending limit.
+
 Other commands:
 
 | Command | What it does |

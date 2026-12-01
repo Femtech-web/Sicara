@@ -346,9 +346,9 @@ class Services:
     def start(self):
         # A failed start can leave a signer running in its container, holding its ports.
         for role in ROLES:
-            subprocess.run(['docker', 'exec', CONTAINER[role], 'pkill', '-INT', '-f', 'private-participant'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(['docker', 'exec', CONTAINER[role], 'pkill', '-INT', '-f', 'cli/participant.ts'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             for _ in range(40):
-                if subprocess.run(['docker', 'exec', CONTAINER[role], 'pgrep', '-f', 'private-participant'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+                if subprocess.run(['docker', 'exec', CONTAINER[role], 'pgrep', '-f', 'cli/participant.ts'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
                     break
                 time.sleep(0.5)
         for role in ['cosigner', 'lender', 'client']:
@@ -362,7 +362,7 @@ class Services:
 
     def stop_participant(self, role):
         if role in ROLES:
-            subprocess.run(['docker', 'exec', CONTAINER[role], 'pkill', '-INT', '-f', 'private-participant'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(['docker', 'exec', CONTAINER[role], 'pkill', '-INT', '-f', 'cli/participant.ts'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.terms[role].stop()
 
     def stop(self):

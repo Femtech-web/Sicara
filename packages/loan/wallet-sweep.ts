@@ -18,4 +18,11 @@ export async function sweepSend(s:Sweep,to:string,amountZats:number,also:{to:str
  if(r.state!=='wallet-sweep-sent'||typeof r.txid!=='string')throw new Error('Transfer stopped');
  return {txid:r.txid,feeZats:Number(r.feeZats)};
 }
+/** Sends everything the wallet's largest notes hold, with no change, to move funds to a newer wallet. Repeat until empty. */
+export async function sweepMove(s:Sweep,to:string){
+ await privateDirectory(s.dir);
+ const r=await sensitiveNative(s.binary,['--wallet-sweep',s.dir,'--send-isolated-test'],{action:'send',birthday:s.birthday,...s.key,to:sweepRequest(to,1).to,moveAll:true},scanTimeout);
+ if(r.state!=='wallet-sweep-sent'||typeof r.txid!=='string')throw new Error('Transfer stopped');
+ return {txid:r.txid,amountZats:Number(r.amountZats),feeZats:Number(r.feeZats)};
+}
 export const sweepStatus=async(s:Sweep)=>{const r=await sensitiveNative(s.binary,['--wallet-sweep',s.dir],{action:'confirm',birthday:s.birthday,...s.key},scanTimeout);return {txid:String(r.txid),confirmations:Number(r.confirmations)};};

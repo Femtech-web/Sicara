@@ -4,13 +4,13 @@
 
 Sicara lends confidential cUSDC on Ethereum Sepolia against shielded ZEC on Zcash testnet. No bridge or custodian holds the ZEC. It stays shielded, in a per-loan key split between the borrower, a co-signer and the lender, and any two of them can sign. Each signer checks Zcash and Sepolia itself before it signs. Zama's FHEVM keeps the amount borrowed, the debt and the repayment encrypted on Sepolia.
 
-**Status:** testnet. Funded loans have completed every path: repaid, unpaid with the lender's claim, and the backup return, including a loan at the full 10.29 cUSDC limit. New-user deposits stay closed until three independent people run the signers. The software enforces that gate itself.
+**Status:** testnet. Funded loans have completed every path: repaid, unpaid with the lender's claim, and the backup return, including a loan at the full 10.29 cUSDC limit, and on 24 November a loan through the redesigned app. New-user deposits stay closed until three independent people run the signers. The software enforces that gate itself.
 
 [How it works](https://sicara.femdev.site/docs) · [Architecture](docs/architecture.md) · [Results](docs/results/) · [Threat model](THREAT-MODEL.md) · [Run a signer](docs/operators.md) · [Demo video](https://youtu.be/wFmd3BxGiTw)
 
 ## What is proven
 
-Each claim below is backed by funded testnet runs with public transaction ids in [docs/results](docs/results/2026-11-05-funded-acceptance.md).
+Each claim below is backed by funded testnet runs with public transaction ids in [docs/results](docs/results/2026-11-05-funded-acceptance.md). Check them all against public chains with `make verify`, or on the app's `/verify` page, with no keys or accounts. Each Zcash transaction is checked through its Merkle path against Seam's proof-of-work relay, so no Zcash data provider is trusted. `/replay` plays every run back screen by screen.
 
 | Claim | Evidence |
 | --- | --- |
@@ -78,6 +78,7 @@ make setup        # dependencies, the native signer, and a commit hook that refu
 make check        # types, unit and layering tests, integration suites, contract tests
 make check-all    # adds the native Rust suite, legacy tests and the production build
 make readiness    # every gate that keeps deposits closed, read from the live chains
+make verify       # every recorded loan, checked against public chains with no keys
 ```
 
 - **A real loan** needs three machines, one per person: [docs/operators.md](docs/operators.md). `make operator-kit` bundles what a co-signer or lender builds their signer from.

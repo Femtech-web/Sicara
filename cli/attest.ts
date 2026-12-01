@@ -1,17 +1,18 @@
 /** Each operator signs who runs their signer, and the borrower gathers the three statements for
  * the readiness check. A statement records a claim: it cannot prove who really holds a key. */
-import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {openVault,privateRead} from '../packages/custody/companion-vault';
 import {enrolledRole} from '../packages/custody/enrollment';
+import {joinedLoan} from '../packages/participant/enrollment-join';
 import {hiddenPassword} from '../packages/shared/local-prompt';
 import {attestationMessage,checkStatements,type Attestation,type Manifest} from '../packages/loan/readiness';
 const root=resolve(import.meta.dirname,'..');
 async function main(){
  const [action,profile,...rest]=process.argv.slice(2);
  if(!/^[a-z0-9-]{1,48}$/.test(profile??'')||!(action==='sign'&&rest.length===2&&rest.every(v=>v.trim())||action==='collect'&&rest.length===3))throw new Error('Use private:attest sign PROFILE "YOUR NAME" "YOUR HOST" | collect PROFILE FILE FILE FILE');
- const vault=join(root,'.local/companion',profile),loans=await readdir(join(vault,'loans'));if(loans.length!==1)throw new Error('Exactly one joined loan is required');
- const loan=loans[0],custody=join(vault,'loans',loan,'custody');
+ const vault=join(root,'.local/companion',profile),loan=await joinedLoan(vault);
+ const custody=join(vault,'loans',loan,'custody');
  if(action==='sign'){
   const password=await hiddenPassword('Unlock your vault locally: ');let identity:Awaited<ReturnType<typeof openVault>>;try{identity=await openVault(vault,password);}finally{password.fill(0);}
   try{

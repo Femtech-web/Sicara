@@ -135,7 +135,8 @@ export function loanChecks(rec:LoanRecord,proofs:Inclusion[]):Check[]{
    return {state:ok?'pass':'fail',detail:ok?`2% interest, borrowing up to ${(max/1e6).toFixed(2)} cUSDC, repayment by ${utc(repay)}.`:'The contract’s interest or deadlines differ from the record.'};
   }},
   {id:id('transactions'),chain:'sepolia',title:`All ${Object.keys(s.transactions).length} of its Sepolia transactions succeeded`,run:async r=>{
-   const entries=Object.entries(s.transactions),receipts=await Promise.all(entries.map(([,h])=>known(r,h)));
+   const entries=Object.entries(s.transactions),receipts:Receipt[]=[];
+   for(const [,h] of entries)receipts.push(await known(r,h));
    const failed=entries.filter((_,i)=>receipts[i].status!=='success').map(([k])=>sepoliaLabels[k]??k);
    return {state:failed.length?'fail':'pass',detail:failed.length?`Didn’t succeed: ${failed.join(', ')}.`:`From the lender’s funding to the lender’s withdrawal, blocks ${n(Math.min(...receipts.map(x=>x.blockNumber)))} to ${n(Math.max(...receipts.map(x=>x.blockNumber)))}.`,links:entries.map(([k,h])=>({label:sepoliaLabels[k]??k,href:explorer.sepoliaTx(h)}))};
   }},
@@ -148,7 +149,7 @@ export function loanChecks(rec:LoanRecord,proofs:Inclusion[]):Check[]{
   }},
   {id:id('anchor'),chain:'zcash',title:'The block the signers checked the collateral against is on the proof-of-work chain',run:async r=>{
    const a=rec.anchorEvidence,h=await r.relayHeader(a.evidenceBlock),ok=h.known&&h.inBestChain&&h.height===a.evidenceHeight;
-   return {state:ok?'pass':'fail',detail:ok?`Block ${n(a.evidenceHeight)}. ${a.operators.join(' and ')} each confirmed the collateral’s Zcash root, and a transaction mined there used it.`:'Seam’s relay doesn’t hold this block on its best chain.'};
+   return {state:ok?'pass':'fail',detail:ok?`Block ${n(a.evidenceHeight)}. ${a.operators.map(o=>o==='tatum'?'Tatum':o).join(' and ')} each confirmed the collateral’s Zcash root, and a transaction mined there used it.`:'Seam’s relay doesn’t hold this block on its best chain.'};
   }},
   ...zcash,
  ];

@@ -44,7 +44,7 @@ function chain(rec:LoanRecord,change:Change={}):ChainReader{
   },
  };
 }
-const run=async(rec:LoanRecord,reader:ChainReader)=>Object.fromEntries(await Promise.all(loanChecks(rec,proofs).map(async c=>[c.id.split(':')[1],await runCheck(c,reader)])));
+const run=async(rec:LoanRecord,reader:ChainReader)=>Object.fromEntries(await Promise.all(loanChecks(rec,proofs).map(async c=>[c.id.split(':')[1],await runCheck(c,reader)] as const)));
 
 test('every recorded loan passes against a chain that agrees with it',async()=>{
  for(const name of ['normal','default','backup','max']){

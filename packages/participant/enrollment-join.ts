@@ -1,5 +1,6 @@
 /** One command per participant: runs the existing key setup between separate machines without
  * any machine seeing another's shares. Peer ports are reached through authenticated tunnels. */
+import {readdir,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import type {Server} from 'node:http';
 import {randomBytes} from 'node:crypto';
@@ -87,4 +88,12 @@ export async function joinEnrollment(o:JoinOptions){
  }finally{for(const s of servers.reverse())await close(s);}
  const config=participantPlan(role,loan,ports);await privateSave(join(vault,'loans',loan,'participant.json'),JSON.stringify(config));
  return {config,tunnels:tunnelPlan(role,ports),minimumZats:o.minimumZats,publicDepositsEnabled:false};
+}
+
+/** The one loan this vault finished joining. A join writes participant.json last, so an interrupted one is ignored. */
+export async function joinedLoan(vault:string){
+ const done:string[]=[];
+ for(const loan of await readdir(join(vault,'loans')))if(/^[a-f0-9]{32}$/.test(loan)&&await stat(join(vault,'loans',loan,'participant.json')).then(()=>true,()=>false))done.push(loan);
+ if(done.length!==1)throw new Error(done.length?'This profile joined more than one loan; use one profile per loan':'This profile hasn’t finished joining a loan');
+ return done[0];
 }

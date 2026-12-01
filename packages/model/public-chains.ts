@@ -12,16 +12,20 @@ export const publicEndpoints={
 type Fetch=typeof fetch;
 async function request(endpoints:string[],method:string,params:unknown[],fetcher:Fetch){
  let answered=false;
- for(const url of endpoints){
-  try{
-   const r=await fetcher(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(15_000)});
-   const v=await r.json() as {result?:unknown;error?:unknown};
-   if(!r.ok||v.error||v.result===undefined)continue;
-   if(v.result!==null)return v.result;
-   answered=true;
-  }catch{/* The next endpoint may answer. */}
+ // Free endpoints rate-limit bursts, so a read that nobody answered gets one slower second pass.
+ for(let pass=0;pass<2;pass++){
+  if(pass)await new Promise(r=>setTimeout(r,2_000));
+  for(const url of endpoints){
+   try{
+    const r=await fetcher(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(15_000)});
+    const v=await r.json() as {result?:unknown;error?:unknown};
+    if(!r.ok||v.error||v.result===undefined)continue;
+    if(v.result!==null)return v.result;
+    answered=true;
+   }catch{/* The next endpoint may answer. */}
+  }
+  if(answered)return null;
  }
- if(answered)return null;
  throw new SourceUnavailable();
 }
 

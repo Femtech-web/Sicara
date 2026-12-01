@@ -14,7 +14,7 @@ export function publicSite(env: Record<string, string | undefined> = process.env
   };
 }
 
-export function pageMetadata(path: '/' | '/docs', title: string, description: string): Metadata {
+export function pageMetadata(path: '/' | '/docs' | '/replay' | '/verify', title: string, description: string): Metadata {
   const { origin } = publicSite();
   const images = [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Sicara — Keep your ZEC. Borrow privately. Experimental testnet.' }];
   return {

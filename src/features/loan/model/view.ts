@@ -11,7 +11,7 @@ export type LoanView={
  steps:{id:StepId;title:string;state:StepState}[];
  current:{id:StepId;title:string;body:string;wait?:string};
  primary?:ViewAction;
- /** Actions that only read the chains, safe to repeat on a timer while the loan waits. */
+ /** Safe to repeat on a timer while the loan waits: it reads the chains or resumes a step already under way. Anything needing approval still stops and asks. */
  poll?:FreshAction;
  secondary:ViewAction[];
  /** A wallet step is due, or both wallets still need connecting before the next action. */
@@ -81,7 +81,7 @@ export function loanView(j:FreshJourney,now:number):LoanView{
    if(!j.pool)wait='Usually a few minutes. Longer if your keys were made long before the deposit.';
    break;
   case 'blocked':body='This attempt stopped safely. Every transaction it saved is kept, so resuming can’t send anything twice.';primary={action:'resume-borrow',label:'Resume'};secondary.push(retire);status={label:'Needs attention',tone:'attention'};break;
-  case 'verification-pending':body='A Zcash data source didn’t answer in time, so Sicara is waiting rather than guessing.';primary={action:'retry-verification',label:'Try again'};if(j.verification?.resume==='borrow')secondary.push(retire);status={label:'Waiting for a data source',tone:'waiting'};break;
+  case 'verification-pending':body='Sicara is waiting for Zcash data it needs before it can continue, rather than guessing.';wait='Usually a few minutes.';primary={action:'retry-verification',label:'Try again'};poll='retry-verification';if(j.verification?.resume==='borrow')secondary.push(retire);status={label:'Waiting for a data source',tone:'waiting'};break;
   case 'awaiting-approval':body='Approve this on your computer. The website can’t approve anything for you.';primary={action:'resume-approved',label:'I’ve approved it'};status={label:'Approve on your computer',tone:'attention'};break;
   case 'wallet-action':{
    const stage=j.wallet!.action!.stage;
